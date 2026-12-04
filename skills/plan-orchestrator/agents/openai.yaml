@@ -1,0 +1,5 @@
+interface:
+  display_name: "Plan Orchestrator"
+  short_description: "Orchestrate a ticket map with subagents"
+policy:
+  allow_implicit_invocation: false
