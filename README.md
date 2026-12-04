@@ -18,9 +18,12 @@ harnesses read.
 | [`to-spec`](skills/to-spec/SKILL.md) | Turn the conversation into a spec issue (problem, solution, user stories, implementation and testing decisions). No interview. |
 | [`to-tickets`](skills/to-tickets/SKILL.md) | Break a spec into vertical-slice tickets with blocking edges and publish them to the tracker. |
 | [`handoff`](skills/handoff/SKILL.md) | Compact the conversation into a document a fresh session can continue from. |
+| [`implement`](skills/implement/SKILL.md) | Implement a spec or ticket: test-first at the agreed seams, typecheck and tests as it goes, `/code-review` at the end, commit to a branch. |
+| [`tdd`](skills/tdd/SKILL.md) | Red-green-refactor, one behaviour at a time, testing through public interfaces. |
+| [`code-review`](skills/code-review/SKILL.md) | Review the diff since a ref on two separate axes, run as parallel subagents: **Standards** (repo coding standards plus a baseline of Fowler code smells) and **Spec** (does it do what the issue asked, no more, no less). |
 
 `setup-matt-pocock-skills`, `wayfinder`, `grilling`, `domain-modeling`, `research`, `prototype`, `to-spec`,
-`to-tickets` and `handoff` are adapted from [mattpocock/skills](https://github.com/mattpocock/skills).
+`to-tickets`, `handoff`, `implement`, `tdd` and `code-review` are adapted from [mattpocock/skills](https://github.com/mattpocock/skills).
 
 ## The planning workflow
 
@@ -89,7 +92,19 @@ When the frontier and *Not yet specified* are empty, `plan-orchestrator`:
    (vertical slices, prefactoring separate, links to reusable spike branches);
 3. closes the map, linking the spec and the epic.
 
-Implementation then proceeds ticket by ticket, one small PR at a time.
+### 4. Implement, one ticket per PR
+
+For each epic ticket on the frontier, start a fresh session and run `/implement <ticket>`. It works test-first
+with `/tdd` at the seams the spec agreed on, runs typecheck and single test files as it goes and the full suite at
+the end, then runs `/code-review` against the base branch and commits to a feature branch. You review the PR
+with that report beside it:
+
+- **Standards**: breaches of the repo's documented standards (hard violations) and possible code smells
+  (judgement calls); a documented repo standard overrides the smell baseline.
+- **Spec**: requirements from the ticket that are missing, partial or wrong, and behaviour nobody asked for.
+
+The two axes are kept separate so code that follows every convention but does the wrong thing, or the reverse,
+cannot hide. `/code-review` also works on its own: "review since main".
 
 ## Install
 
@@ -101,6 +116,6 @@ mkdir -p ~/.claude/skills
 for s in ~/dev/skills/skills/*/; do ln -s "$s" ~/.claude/skills/"$(basename "$s")"; done
 ```
 
-For one repo only, copy the folders into that repo's `.claude/skills/`. The planning workflow needs all of them
-except `ui-design`; skills reference each other by name and `plan-orchestrator` reads `../wayfinder/SKILL.md`,
+For one repo only, copy the folders into that repo's `.claude/skills/`. The workflow needs all of them except
+`ui-design`; skills reference each other by name and `plan-orchestrator` reads `../wayfinder/SKILL.md`,
 so keep them side by side.
