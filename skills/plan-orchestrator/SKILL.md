@@ -48,6 +48,7 @@ Spec + implementation epic for <thing>.
 - Spike branches: <local only | may push spike/*>
 - Always escalate: <areas, e.g. "event shapes", "public API">
 - Never escalate: <areas, e.g. "test layout", "internal naming">
+- Subagent models: <default Opus; Fable pre-approved for: …, or "ask each time">
 
 ## Decisions so far
 
@@ -81,6 +82,19 @@ Label `plan:<type>`. The first four are AFK (subagent only).
 
 If unsure between design and grilling, use design: a real user decision will come back as an escalation.
 
+## Subagent models
+
+Subagents inherit the session's model unless you set one. **Always set the model explicitly** on every subagent;
+the orchestrator's own model says nothing about what a ticket needs.
+
+- **Opus: the default**, for every ticket type: research, design, spikes, prototypes, tasks.
+- **Sonnet: only for mechanical chores** with nothing to judge: bulk label or link edits on the tracker,
+  listing issues, copying files. Never for research, design or spikes, even small ones.
+- **Fable: only for tickets that need top-quality judgement**: a design decision many tickets build on, a subtle
+  data model or concurrency question, reconciling conflicting decisions, reviewing the spec before it goes to the
+  user. **Confirm with the user first**: propose it in the round summary with the reason, unless the standing
+  approvals already cover that kind of ticket.
+
 ## Invocation
 
 ### Create the map
@@ -109,7 +123,8 @@ Input: a map (URL or number), or continue from creation.
 2. **Gate spikes**: frontier spike tickets and spikes proposed by subagents that need approval are held for the
    round summary. Everything else runs now.
 3. **Run one subagent per frontier ticket**, in parallel, using the prompt in
-   [SUBAGENT-PROMPT.md](SUBAGENT-PROMPT.md). Claim each ticket before its subagent starts.
+   [SUBAGENT-PROMPT.md](SUBAGENT-PROMPT.md), with the model chosen per [Subagent models](#subagent-models).
+   Claim each ticket before its subagent starts.
 4. **Triage reports.** Re-check every `auto` decision against [ESCALATION.md](ESCALATION.md): subagents
    under-escalate, and only the orchestrator sees cross-ticket problems (conflicting decisions, decisions that
    shift the destination).
@@ -118,6 +133,7 @@ Input: a map (URL or number), or continue from creation.
      default, so the user can reply "1 B, 2 ok, 3 default". Use the harness's structured-question tool if it has
      one.
    - **Spikes to approve**: question, what gets built, success criteria, rough budget.
+   - **Fable requests**: tickets you want to run on Fable, one line each with the reason.
    - **Decided**: one line per `auto` / `spike` decision, linked by ticket name.
    - **Map changes**: new tickets, items moved out of *Not yet specified*, items ruled out of scope.
 

@@ -55,4 +55,5 @@ ASSETS: <ticket comment URL, branches, files>
 
 - Include only the prior decisions relevant to this ticket, not the whole map.
 - Give each spike its own git worktree so parallel spikes never share a working tree.
-- A cheaper model is fine for research tickets; use a stronger one for design and spike tickets.
+- Set the subagent's model explicitly, per the skill's **Subagent models** section: Opus by default, Sonnet only
+  for mechanical chores, Fable only with the user's approval. Never let it inherit the session's model.

@@ -61,7 +61,8 @@ maps; on a large one it means many sessions of answering "agreed" to recommendat
    [`SUBAGENT-PROMPT.md`](skills/plan-orchestrator/SUBAGENT-PROMPT.md). Ticket types: `research`, `design`
    (the subagent picks an option and records why), `spike`, `task` (all without you), plus `prototype` and
    `grilling` (with you; grilling is a last resort). Each subagent posts its full reasoning on its ticket and
-   returns a short report.
+   returns a short report. Subagents never inherit the session's model: Opus by default, Sonnet only for
+   mechanical chores, Fable only for judgement-heavy tickets and only after you approve.
 3. **Round summary.** One message per round: *Decisions needed* (numbered, with recommendation and default, so
    you can reply "1 B, 2 ok"), *Spikes to approve*, *Decided* (one line each), *Map changes*. If nothing needs
    you, it continues on its own.
